@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU"
+      crossorigin="anonymous"
+    />
+    <link href="styles/style.css" rel="stylesheet" />
+    <title>California Cities Explorer Dashboard</title>
+    <meta
+      name="description"
+      content="Interactive dashboard for exploring California cities data"
+    />
+  </head>
+  <body>
+    <!-- SECTION Header 
+    <div class="dashboard-header">
+      <div class="header-content">
+        <h1>California Cities Explorer</h1>
+        <p>Real-time demographic data for California cities</p>
+      </div>
+    </div> -->
+
+    <!-- SECTION Search Panel -->
+    <div class="search-panel">
+      <div class="search-container">
+        <div class="search-box">
+          <label for="city-search" class="form-label">Search California Cities</label>
+          <div class="search-input-wrapper">
+            <input
+              type="text"
+              id="city-search"
+              class="form-control form-control-lg"
+              placeholder="Type a city name (e.g., Los Angeles, San Francisco)..."
+              autocomplete="off"
+            />
+            <div id="city-suggestions" class="city-suggestions"></div>
+          </div>
+        </div>
+        <button id="clear-search-btn" class="btn btn-outline-secondary" style="display: none;" onclick="clearSearch()">
+          Clear
+        </button>
+      </div>
+    </div>
+
+    <!-- SECTION Global Container -->
+    <div class="grid-container">
+      <!-- SECTION City Stats Card -->
+      <div class="grid-item city-stats-card">
+        <div id="no-selection" class="no-selection-text">
+          <p>👈 Select a city to view detailed information</p>
+        </div>
+        <div id="city-details" style="display: none;">
+          <h2 id="city-name">--</h2>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-label">Population</span>
+              <span class="stat-value" id="stat-population">--</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Area (sq mi)</span>
+              <span class="stat-value" id="stat-area">--</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Density</span>
+              <span class="stat-value" id="stat-density">--</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Coordinates</span>
+              <span class="stat-value" id="stat-coords">--</span>
+            </div>
+          </div>
+          <div class="city-description mt-3" id="city-description">
+            <!-- Additional city info will go here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION City Ranking Chart -->
+      <div class="grid-item ranking-chart">
+        <small>Top 15 California Cities by Population</small>
+        <div id="ranking-chart-container"></div>
+      </div>
+
+      <!-- SECTION City Map/Position -->
+      <div class="grid-item city-map">
+        <small>City Coordinates & Nearby Cities</small>
+        <div id="nearby-cities-container">
+          <p id="no-city-selected" style="color: #999; text-align: center; padding: 40px 0;">Select a city to see nearby locations</p>
+          <table id="nearby-table" class="table table-sm" style="display: none;">
+            <thead>
+              <tr>
+                <th>Nearby City</th>
+                <th>Population</th>
+                <th>Distance</th>
+              </tr>
+            </thead>
+            <tbody id="nearby-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECTION Comparison Chart -->
+      <div class="grid-item comparison-chart">
+        <small>Population Comparison</small>
+        <div id="comparison-chart-container"></div>
+      </div>
+
+      <!-- SECTION City List -->
+      <div class="grid-item cities-list-panel">
+        <small>All California Cities</small>
+        <div id="cities-list-wrapper" style="overflow-y: auto; height: 400px;">
+          <div id="cities-list-loading" class="text-center p-3">Loading cities...</div>
+          <div id="cities-list-content" style="display: none;">
+            <div class="list-group" id="cities-list-items"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://d3js.org/d3.v6.min.js"></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/index.js" defer></script>
+  </body>
+</html>

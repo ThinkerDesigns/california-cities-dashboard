@@ -1,0 +1,391 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+  min-height: 100vh;
+}
+
+/* Header Styles */
+.dashboard-header {
+  background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.header-content h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.header-content p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Search Panel */
+.search-panel {
+  background: white;
+  padding: 30px 20px;
+  margin: 0;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.search-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  gap: 15px;
+  align-items: flex-end;
+}
+
+.search-box {
+  flex: 1;
+}
+
+.search-box .form-label {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.search-input-wrapper {
+  position: relative;
+}
+
+.search-box input {
+  border: 2px solid #e0e0e0;
+  transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* City Suggestions Dropdown */
+.city-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-top: none;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1000;
+  display: none;
+}
+
+.city-suggestions.active {
+  display: block;
+}
+
+.suggestion-item {
+  padding: 12px 15px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.2s ease;
+}
+
+.suggestion-item:hover {
+  background: #f5f5f5;
+}
+
+.suggestion-item strong {
+  color: #3b82f6;
+}
+
+/* Grid Container */
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.grid-item {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  min-height: 300px;
+}
+
+.grid-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.grid-item small {
+  display: block;
+  color: #666;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 15px;
+}
+
+/* City Stats Card */
+.city-stats-card {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.no-selection-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #999;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.city-stats-card h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #3b82f6;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.stat-box {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 4px solid #3b82f6;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #666;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.stat-value {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.city-description {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Ranking Chart */
+.ranking-chart {
+  grid-column: 2 / span 2;
+  grid-row: 1;
+}
+
+/* City Map */
+.city-map {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.city-map .table {
+  margin: 0;
+}
+
+.city-map .table thead th {
+  background: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+  position: sticky;
+  top: 0;
+}
+
+.city-map .table tbody tr {
+  cursor: pointer;
+}
+
+.city-map .table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+/* Comparison Chart */
+.comparison-chart {
+  grid-column: 2 / span 2;
+  grid-row: 2;
+}
+
+/* Cities List Panel */
+.cities-list-panel {
+  grid-column: 1 / span 3;
+  grid-row: 3;
+}
+
+.list-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.list-group-item {
+  padding: 12px 15px;
+  border: 1px solid #dee2e6;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.list-group-item:hover {
+  background: #f8f9fa;
+  border-color: #3b82f6;
+}
+
+.list-group-item.active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: white;
+}
+
+.list-group-item-meta {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+/* D3 Chart Styles */
+.bar {
+  fill: #3b82f6;
+  transition: fill 0.2s ease;
+}
+
+.bar:hover {
+  fill: #1e40af;
+}
+
+.axis-label {
+  font-size: 12px;
+  fill: #666;
+}
+
+.tick text {
+  font-size: 11px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .grid-container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .city-stats-card {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+  }
+
+  .ranking-chart {
+    grid-column: 1 / span 2;
+    grid-row: 2;
+  }
+
+  .city-map {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .comparison-chart {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .cities-list-panel {
+    grid-column: 1 / span 2;
+    grid-row: 4;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
+
+  .city-stats-card,
+  .ranking-chart,
+  .city-map,
+  .comparison-chart,
+  .cities-list-panel {
+    grid-column: 1;
+  }
+
+  .dashboard-header {
+    padding: 30px 15px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .header-content p {
+    font-size: 1rem;
+  }
+
+  .search-container {
+    flex-direction: column;
+  }
+
+  .grid-item {
+    padding: 15px;
+  }
+}
+
+/* Animation */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.grid-item {
+  animation: slideIn 0.3s ease;
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white;
+  }
+
+  .grid-item {
+    page-break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+
+  .search-panel {
+    display: none;
+  }
+}

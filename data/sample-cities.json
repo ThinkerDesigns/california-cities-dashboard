@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Los Angeles",
+    "population": 3898747,
+    "latitude": 34.0522,
+    "longitude": -118.2437,
+    "area": 468.7,
+    "region": "Southern",
+    "density": 8318
+  },
+  {
+    "name": "San Diego",
+    "population": 1386932,
+    "latitude": 32.7157,
+    "longitude": -117.1611,
+    "area": 325.2,
+    "region": "Southern",
+    "density": 4265
+  },
+  {
+    "name": "San Jose",
+    "population": 1021795,
+    "latitude": 37.3382,
+    "longitude": -121.8863,
+    "area": 178.3,
+    "region": "Bay Area",
+    "density": 5731
+  },
+  {
+    "name": "San Francisco",
+    "population": 873965,
+    "latitude": 37.7749,
+    "longitude": -122.4194,
+    "area": 46.9,
+    "region": "Bay Area",
+    "density": 18635
+  },
+  {
+    "name": "Oakland",
+    "population": 433031,
+    "latitude": 37.8044,
+    "longitude": -122.2712,
+    "area": 55.8,
+    "region": "Bay Area",
+    "density": 7760
+  },
+  {
+    "name": "Sacramento",
+    "population": 525398,
+    "latitude": 38.5816,
+    "longitude": -121.4944,
+    "area": 100.1,
+    "region": "Northern",
+    "density": 5250
+  },
+  {
+    "name": "Long Beach",
+    "population": 462257,
+    "latitude": 33.7701,
+    "longitude": -118.1937,
+    "area": 50.3,
+    "region": "Southern",
+    "density": 9186
+  },
+  {
+    "name": "Fresno",
+    "population": 530093,
+    "latitude": 36.7469,
+    "longitude": -119.7726,
+    "area": 112.9,
+    "region": "Central",
+    "density": 4689
+  }
+]

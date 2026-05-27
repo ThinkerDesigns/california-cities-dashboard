@@ -1,0 +1,23 @@
+{
+  "name": "california-cities-dashboard",
+  "version": "1.0.0",
+  "description": "Interactive dashboard showcasing California cities with population and demographic data",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node js/processing.js"
+  },
+  "keywords": [
+    "california",
+    "cities",
+    "data",
+    "visualization",
+    "dashboard",
+    "api"
+  ],
+  "author": "Developer",
+  "license": "MIT"
+}

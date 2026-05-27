@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+*.log
+.vscode/
+.env
+dist/
+build/
+*.swp
+*.swo
+*~
+.cache/
+.prettierignore
